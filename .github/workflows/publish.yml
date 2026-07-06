@@ -1,0 +1,40 @@
+# Publish @mcptrail/webmcp-bridge to npm on a `v*` tag.
+#
+# Auth is GitHub OIDC via an npm Trusted Publisher — no NPM_TOKEN secret.
+# One-time setup by a maintainer on npmjs.com:
+#   npm → @mcptrail/webmcp-bridge → Settings → Trusted Publisher →
+#   GitHub Actions, repo `ElBartoTn/webmcp-bridge`, workflow `publish.yml`.
+# Provenance is generated automatically. Cut a release with:
+#   npm version <patch|minor|major> && git push --follow-tags
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  npm:
+    name: Publish to npm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm OIDC trusted publishing (also auto-generates provenance)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://registry.npmjs.org"
+      - name: Upgrade npm for OIDC trusted publishing
+        run: npm install -g npm@latest # trusted publishing needs npm >= 11.5.1
+      - name: Install + typecheck + test + build
+        run: |
+          npm install
+          npm run typecheck
+          npm test
+          npm run build
+      - name: Set version from tag
+        run: node -e "const f='package.json',p=require('./'+f);p.version=process.env.GITHUB_REF_NAME.replace(/^v/,'');require('fs').writeFileSync(f,JSON.stringify(p,null,2)+'\n')"
+      - name: Publish
+        run: npm publish --access public

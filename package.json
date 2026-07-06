@@ -1,0 +1,46 @@
+{
+  "name": "@mcptrail/webmcp-bridge",
+  "version": "0.1.0",
+  "description": "Expose a page's WebMCP tools as a real MCP server: an in-page JSON-RPC handler (initialize/tools/list/tools/call/ping) over a pluggable transport.",
+  "license": "MIT",
+  "author": "Zied Guetari",
+  "homepage": "https://github.com/ElBartoTn/webmcp-bridge#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ElBartoTn/webmcp-bridge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ElBartoTn/webmcp-bridge/issues"
+  },
+  "keywords": ["webmcp", "model-context", "ai-agent", "mcp", "json-rpc", "bridge"],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "jsdom": "29.0.1",
+    "tsup": "^8.3.0",
+    "typescript": "^5.5.0",
+    "vitest": "4.1.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
